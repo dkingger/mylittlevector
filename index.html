@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Vector Tegneprogram</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>Mini Vector Tegneprogram</h1>
+        <p>Opret simple figurer med mål i millimeter (mm).</p>
+
+        <form id="shape-form">
+          <label>
+            Figurtype
+            <select id="shape-type" name="shape" required>
+              <option value="rectangle">Firkant</option>
+              <option value="triangle">Trekant</option>
+              <option value="circle">Cirkel</option>
+            </select>
+          </label>
+
+          <div class="field-grid">
+            <label>
+              X-position (mm)
+              <input type="number" id="pos-x" min="0" step="0.1" value="20" required />
+            </label>
+            <label>
+              Y-position (mm)
+              <input type="number" id="pos-y" min="0" step="0.1" value="20" required />
+            </label>
+          </div>
+
+          <div id="rectangle-fields" class="shape-fields field-grid">
+            <label>
+              Bredde (mm)
+              <input type="number" id="rect-width" min="1" step="0.1" value="40" />
+            </label>
+            <label>
+              Højde (mm)
+              <input type="number" id="rect-height" min="1" step="0.1" value="25" />
+            </label>
+          </div>
+
+          <div id="triangle-fields" class="shape-fields field-grid hidden">
+            <label>
+              Grundlinje (mm)
+              <input type="number" id="tri-base" min="1" step="0.1" value="40" />
+            </label>
+            <label>
+              Højde (mm)
+              <input type="number" id="tri-height" min="1" step="0.1" value="30" />
+            </label>
+          </div>
+
+          <div id="circle-fields" class="shape-fields hidden">
+            <label>
+              Radius (mm)
+              <input type="number" id="circle-radius" min="1" step="0.1" value="20" />
+            </label>
+          </div>
+
+          <label>
+            Farve
+            <input type="color" id="shape-color" value="#2e8b57" />
+          </label>
+
+          <div class="actions">
+            <button type="submit">Tegn figur</button>
+            <button type="button" id="clear-canvas">Ryd lærred</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="canvas-wrapper">
+        <h2>Tegning (A4 i mm)</h2>
+        <svg id="canvas" viewBox="0 0 210 297" width="210mm" height="297mm" aria-label="Vector lærred"></svg>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
